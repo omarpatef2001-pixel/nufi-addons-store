@@ -1,2 +1,8 @@
 # nufi-addons-store
-Addons catalog and files for NuFi app
+
+كتالوج وملفات إضافات تطبيق NuFi.
+
+- يحتوي `catalog.json` على مراجع ملفات الإضافات في `addons/`.
+- معرّف الإضافة يتبع الصيغة `capability_prefix.variant_suffix`.
+- يحتوي كل ملف إضافة على الإصدار والنوع ومتطلبات الشبكة والشاشات والأحجام والترجمات والإعدادات.
+- افتح `index.html` عبر GitHub Pages لتصفح الإضافات. تعتمد الصفحة على ملفات المستودع فقط ولا ترسل بيانات.

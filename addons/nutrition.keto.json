@@ -1,0 +1,38 @@
+{
+  "id": "nutrition.keto",
+  "version": "1.0.0",
+  "type": "dynamic_card",
+  "requiresNetwork": false,
+  "targetScreens": [
+    "home"
+  ],
+  "defaultSize": "half",
+  "supportedSizes": [
+    "compact",
+    "half",
+    "full"
+  ],
+  "translations": {
+    "ar": {
+      "title": "حزمة وجبات الكيتو",
+      "description": "أفكار وجبات كيتو محفوظة محليًا ومتاحة دون اتصال."
+    },
+    "en": {
+      "title": "Keto Meal Pack",
+      "description": "Locally bundled keto meal ideas available offline."
+    }
+  },
+  "config": {
+    "category": "keto",
+    "meals": [
+      {
+        "name": "بيض بالأفوكادو",
+        "nameEn": "Eggs with avocado"
+      },
+      {
+        "name": "سلطة الدجاج",
+        "nameEn": "Chicken salad"
+      }
+    ]
+  }
+}

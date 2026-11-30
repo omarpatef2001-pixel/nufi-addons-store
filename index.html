@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="فهرس إضافات NuFi مع تفاصيلها وملفاتها.">
+  <title>كتالوج إضافات NuFi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f4f6fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    header {
+      padding: 2rem max(1rem, calc((100% - 72rem) / 2));
+      color: #fff;
+      background: #172554;
+    }
+
+    header p { margin-bottom: 0; color: #dbeafe; }
+
+    main {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 2rem auto;
+    }
+
+    #status { color: #475569; }
+
+    .addons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 1rem;
+    }
+
+    article {
+      min-width: 0;
+      padding: 1.25rem;
+      border: 1px solid #dbe2ee;
+      border-radius: 0.75rem;
+      background: #fff;
+      box-shadow: 0 0.25rem 1rem #1725540a;
+    }
+
+    h2 { margin-top: 0; }
+
+    .id, .file {
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .badges li {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #e8eefc;
+      font-size: 0.875rem;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 0.4rem 0.75rem;
+    }
+
+    dt { font-weight: 700; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    pre { overflow: auto; padding: 0.75rem; background: #f1f5f9; direction: ltr; text-align: left; }
+    a { color: #1d4ed8; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>كتالوج إضافات NuFi</h1>
+    <p>تصفّح الإضافات ومواصفاتها وملفات تعريفها.</p>
+  </header>
+  <main>
+    <p id="status" role="status">جارٍ تحميل الكتالوج…</p>
+    <section id="addons" class="addons" aria-label="الإضافات"></section>
+  </main>
+  <script>
+    const status = document.querySelector("#status");
+    const container = document.querySelector("#addons");
+
+    function addText(parent, tag, text, className) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    }
+
+    function createAddonCard(addon, manifest) {
+      const card = document.createElement("article");
+      const translations = manifest.translations || {};
+      const arabic = translations.ar || {};
+      const english = translations.en || {};
+
+      addText(card, "h2", arabic.title || english.title || manifest.id);
+      addText(card, "p", manifest.id, "id");
+      addText(card, "p", arabic.description || english.description || "لا يوجد وصف.");
+      if (english.title || english.description) {
+        addText(card, "p", `${english.title || ""}${english.title && english.description ? " — " : ""}${english.description || ""}`);
+      }
+
+      const badges = document.createElement("ul");
+      badges.className = "badges";
+      [
+        `النوع: ${manifest.type}`,
+        manifest.requiresNetwork ? "يتطلب شبكة" : "يعمل دون اتصال",
+        `الإصدار: ${manifest.version}`
+      ].forEach((label) => addText(badges, "li", label));
+      card.append(badges);
+
+      const details = document.createElement("dl");
+      [
+        ["الشاشات", (manifest.targetScreens || []).join(", ")],
+        ["الحجم الافتراضي", manifest.defaultSize],
+        ["الأحجام المدعومة", (manifest.supportedSizes || []).join(", ")]
+      ].forEach(([label, value]) => {
+        addText(details, "dt", label);
+        addText(details, "dd", value || "—");
+      });
+      card.append(details);
+
+      addText(card, "h3", "ملف الإضافة");
+      const fileLink = document.createElement("a");
+      fileLink.href = addon.file;
+      fileLink.className = "file";
+      fileLink.textContent = addon.file;
+      fileLink.setAttribute("download", "");
+      card.append(fileLink);
+
+      const fileDetails = document.createElement("details");
+      addText(fileDetails, "summary", "عرض محتوى الملف");
+      addText(fileDetails, "pre", JSON.stringify(manifest, null, 2));
+      card.append(fileDetails);
+      return card;
+    }
+
+    async function loadCatalog() {
+      const response = await fetch("./catalog.json");
+      if (!response.ok) throw new Error(`تعذّر تحميل catalog.json (${response.status}).`);
+      const catalog = await response.json();
+      if (!Array.isArray(catalog.addons)) throw new Error("صيغة catalog.json غير صالحة: addons يجب أن تكون قائمة.");
+
+      const results = await Promise.all(catalog.addons.map(async (addon) => {
+        const response = await fetch(`./${addon.file}`);
+        if (!response.ok) throw new Error(`تعذّر تحميل ${addon.file} (${response.status}).`);
+        const manifest = await response.json();
+        if (manifest.id !== addon.id) throw new Error(`معرّف الإضافة لا يطابق catalog.json: ${addon.file}.`);
+        return createAddonCard(addon, manifest);
+      }));
+
+      container.replaceChildren(...results);
+      status.textContent = `تم تحميل ${results.length} إضافات.`;
+    }
+
+    loadCatalog().catch((error) => {
+      status.textContent = error.message;
+      status.classList.add("error");
+    });
+  </script>
+</body>
+</html>
