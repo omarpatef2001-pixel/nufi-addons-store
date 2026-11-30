@@ -1,0 +1,28 @@
+{
+  "id": "daily_quote.offline",
+  "version": "1.0.0",
+  "type": "builtin_component",
+  "requiresNetwork": false,
+  "targetScreens": [
+    "home"
+  ],
+  "defaultSize": "compact",
+  "supportedSizes": [
+    "compact",
+    "half"
+  ],
+  "translations": {
+    "ar": {
+      "title": "اقتباس اليوم",
+      "description": "اعرض اقتباسًا من المحتوى المضمّن في التطبيق دون اتصال."
+    },
+    "en": {
+      "title": "Quote of the Day",
+      "description": "Show a quote bundled with the app, with no network required."
+    }
+  },
+  "config": {
+    "contentSource": "bundled",
+    "refreshIntervalMinutes": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "weather.current",
+  "version": "1.0.0",
+  "type": "dynamic_card",
+  "requiresNetwork": true,
+  "targetScreens": [
+    "home"
+  ],
+  "defaultSize": "half",
+  "supportedSizes": [
+    "compact",
+    "half",
+    "full"
+  ],
+  "translations": {
+    "ar": {
+      "title": "الطقس الحالي",
+      "description": "مثال لبطاقة طقس تحتاج إلى اتصال شبكة لجلب بياناتها."
+    },
+    "en": {
+      "title": "Current Weather",
+      "description": "An example weather card that needs a network connection to load data."
+    }
+  },
+  "config": {
+    "endpoint": "https://api.example.com/weather",
+    "city": "Cairo",
+    "refreshIntervalMinutes": 30
+  }
+}

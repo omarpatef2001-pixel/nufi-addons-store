@@ -1,11 +1,16 @@
 {
   "addons": [
     {
-      "id": "keto_pack",
-      "title": "حزمة وجبات الكيتو المتكاملة",
-      "description": "أكثر من 50 وجبة صحية منخفضة الكربوهيدرات.",
-      "sizeMB": 1.2,
-      "downloadUrl": "https://omarpatef2001-pixel.github.io/nufi-addons-store/keto_pack.json"
+      "id": "nutrition.keto",
+      "file": "addons/nutrition.keto.json"
+    },
+    {
+      "id": "daily_quote.offline",
+      "file": "addons/daily_quote.offline.json"
+    },
+    {
+      "id": "weather.current",
+      "file": "addons/weather.current.json"
     }
   ]
 }
