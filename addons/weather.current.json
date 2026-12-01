@@ -1,11 +1,16 @@
 {
+  "schemaVersion": 1,
   "id": "weather.current",
   "version": "1.0.0",
+  "category": "utilities",
+  "icon": "partly-sunny-outline",
   "type": "dynamic_card",
+  "deliveryTarget": "standalone_widget",
   "requiresNetwork": true,
   "targetScreens": [
     "home"
   ],
+  "defaultScreen": "home",
   "defaultSize": "half",
   "supportedSizes": [
     "compact",
@@ -13,18 +18,42 @@
     "full"
   ],
   "translations": {
-    "ar": {
-      "title": "الطقس الحالي",
-      "description": "مثال لبطاقة طقس تحتاج إلى اتصال شبكة لجلب بياناتها."
-    },
     "en": {
-      "title": "Current Weather",
-      "description": "An example weather card that needs a network connection to load data."
+      "weather_current": {
+        "title": "Current Weather",
+        "description": "Current conditions for {{city}}.",
+        "temperature": "Temperature",
+        "humidity": "Humidity",
+        "windSpeed": "Wind speed",
+        "refreshing": "Refreshing weather…",
+        "internetRequired": "An internet connection is required."
+      }
+    },
+    "ar": {
+      "weather_current": {
+        "title": "الطقس الحالي",
+        "description": "حالة الطقس الحالية في {{city}}.",
+        "temperature": "درجة الحرارة",
+        "humidity": "الرطوبة",
+        "windSpeed": "سرعة الرياح",
+        "refreshing": "جارٍ تحديث الطقس…",
+        "internetRequired": "يتطلب اتصالاً بالإنترنت."
+      }
     }
   },
   "config": {
-    "endpoint": "https://api.example.com/weather",
+    "endpoint": "https://api.open-meteo.com/v1/forecast",
     "city": "Cairo",
-    "refreshIntervalMinutes": 30
+    "latitude": 30.0444,
+    "longitude": 31.2357,
+    "unit": "celsius",
+    "refreshIntervalMinutes": 30,
+    "queryParams": {
+      "latitude": 30.0444,
+      "longitude": 31.2357,
+      "current": "temperature_2m,relative_humidity_2m,wind_speed_10m",
+      "temperature_unit": "celsius",
+      "wind_speed_unit": "kmh"
+    }
   }
 }

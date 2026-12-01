@@ -1,16 +1,32 @@
 {
+  "schemaVersion": 1,
   "addons": [
     {
       "id": "nutrition.keto",
-      "file": "addons/nutrition.keto.json"
+      "file": "addons/nutrition.keto.json",
+      "version": "1.0.0",
+      "deliveryTarget": "embedded_data",
+      "category": "nutrition",
+      "icon": "restaurant-outline",
+      "requiresNetwork": false
     },
     {
       "id": "daily_quote.offline",
-      "file": "addons/daily_quote.offline.json"
+      "file": "addons/daily_quote.offline.json",
+      "version": "1.0.0",
+      "deliveryTarget": "standalone_widget",
+      "category": "wellness",
+      "icon": "chatbox-ellipses-outline",
+      "requiresNetwork": false
     },
     {
       "id": "weather.current",
-      "file": "addons/weather.current.json"
+      "file": "addons/weather.current.json",
+      "version": "1.0.0",
+      "deliveryTarget": "standalone_widget",
+      "category": "utilities",
+      "icon": "partly-sunny-outline",
+      "requiresNetwork": true
     }
   ]
 }
