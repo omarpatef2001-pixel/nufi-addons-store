@@ -6,7 +6,10 @@
   "icon": "partly-sunny-outline",
   "type": "dynamic_card",
   "deliveryTarget": "standalone_widget",
+  "renderKind": "dynamic_widget",
   "requiresNetwork": true,
+  "minAppVersion": "1.0.0",
+  "allowMultipleInstances": false,
   "targetScreens": [
     "home"
   ],
@@ -17,6 +20,35 @@
     "half",
     "full"
   ],
+  "sizing": {
+    "defaultSize": "half",
+    "supportedSizes": [
+      "compact",
+      "half",
+      "full"
+    ],
+    "resizable": true,
+    "preferredAspect": "card",
+    "columns": 2,
+    "minHeight": 160
+  },
+  "capabilities": [
+    "network_fetch"
+  ],
+  "dataSources": {
+    "endpoint": "https://api.open-meteo.com/v1/forecast",
+    "refreshIntervalMinutes": 30
+  },
+  "actions": [],
+  "preview": {
+    "sampleData": {
+      "city": "Cairo",
+      "temperature": 24,
+      "humidity": 45,
+      "windSpeed": 12,
+      "condition": "Partly cloudy"
+    }
+  },
   "translations": {
     "en": {
       "weather_current": {
