@@ -6,7 +6,10 @@
   "icon": "chatbox-ellipses-outline",
   "type": "builtin_component",
   "deliveryTarget": "standalone_widget",
+  "renderKind": "static_widget",
   "requiresNetwork": false,
+  "minAppVersion": "1.0.0",
+  "allowMultipleInstances": false,
   "targetScreens": [
     "home"
   ],
@@ -16,6 +19,27 @@
     "compact",
     "half"
   ],
+  "sizing": {
+    "defaultSize": "compact",
+    "supportedSizes": [
+      "compact",
+      "half"
+    ],
+    "resizable": true,
+    "preferredAspect": "card",
+    "columns": 1,
+    "minHeight": 120
+  },
+  "capabilities": [
+    "offline_content"
+  ],
+  "actions": [],
+  "preview": {
+    "sampleData": {
+      "text": "Small steps still move you forward.",
+      "author": "NuFi"
+    }
+  },
   "translations": {
     "en": {
       "daily_quote_offline": {
