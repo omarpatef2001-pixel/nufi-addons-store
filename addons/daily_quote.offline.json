@@ -1,28 +1,162 @@
 {
+  "schemaVersion": 1,
   "id": "daily_quote.offline",
   "version": "1.0.0",
+  "category": "wellness",
+  "icon": "chatbox-ellipses-outline",
   "type": "builtin_component",
+  "deliveryTarget": "standalone_widget",
   "requiresNetwork": false,
   "targetScreens": [
     "home"
   ],
+  "defaultScreen": "home",
   "defaultSize": "compact",
   "supportedSizes": [
     "compact",
     "half"
   ],
   "translations": {
-    "ar": {
-      "title": "اقتباس اليوم",
-      "description": "اعرض اقتباسًا من المحتوى المضمّن في التطبيق دون اتصال."
-    },
     "en": {
-      "title": "Quote of the Day",
-      "description": "Show a quote bundled with the app, with no network required."
+      "daily_quote_offline": {
+        "title": "Quote of the Day",
+        "description": "A daily thought from a collection of {{count}} quotes bundled for offline use.",
+        "quotes": {
+          "small_steps": {
+            "text": "Small steps still move you forward.",
+            "author": "NuFi"
+          },
+          "make_room": {
+            "text": "Make room for what helps you grow.",
+            "author": "NuFi"
+          },
+          "begin_again": {
+            "text": "A fresh start can begin with one kind choice.",
+            "author": "NuFi"
+          },
+          "steady_care": {
+            "text": "Steady care is a quiet form of strength.",
+            "author": "NuFi"
+          },
+          "listen_first": {
+            "text": "Listen closely; good ideas often arrive softly.",
+            "author": "NuFi"
+          },
+          "patience_progress": {
+            "text": "Patience gives progress room to take root.",
+            "author": "NuFi"
+          },
+          "share_light": {
+            "text": "Share a little light, and the path feels brighter.",
+            "author": "NuFi"
+          },
+          "choose_presence": {
+            "text": "Be present for the good already here.",
+            "author": "NuFi"
+          },
+          "learn_gently": {
+            "text": "You can learn something without being hard on yourself.",
+            "author": "NuFi"
+          },
+          "rest_matters": {
+            "text": "Rest is part of the work, too.",
+            "author": "NuFi"
+          }
+        }
+      }
+    },
+    "ar": {
+      "daily_quote_offline": {
+        "title": "اقتباس اليوم",
+        "description": "فكرة يومية من مجموعة تضم {{count}} اقتباسًا محفوظة للاستخدام دون اتصال.",
+        "quotes": {
+          "small_steps": {
+            "text": "حتى الخطوات الصغيرة تمضي بك إلى الأمام.",
+            "author": "NuFi"
+          },
+          "make_room": {
+            "text": "اترك مساحة لما يساعدك على النمو.",
+            "author": "NuFi"
+          },
+          "begin_again": {
+            "text": "قد تبدأ بداية جديدة باختيار لطيف واحد.",
+            "author": "NuFi"
+          },
+          "steady_care": {
+            "text": "الاهتمام المستمر شكل هادئ من القوة.",
+            "author": "NuFi"
+          },
+          "listen_first": {
+            "text": "أصغِ جيدًا؛ فكثيرًا ما تأتي الأفكار الجيدة بهدوء.",
+            "author": "NuFi"
+          },
+          "patience_progress": {
+            "text": "يمنح الصبر التقدم فرصةً كي يترسخ.",
+            "author": "NuFi"
+          },
+          "share_light": {
+            "text": "شارك شيئًا من النور، فيزداد الطريق إشراقًا.",
+            "author": "NuFi"
+          },
+          "choose_presence": {
+            "text": "كن حاضرًا للخير الموجود حولك.",
+            "author": "NuFi"
+          },
+          "learn_gently": {
+            "text": "يمكنك التعلم دون أن تقسو على نفسك.",
+            "author": "NuFi"
+          },
+          "rest_matters": {
+            "text": "الراحة جزء من العمل أيضًا.",
+            "author": "NuFi"
+          }
+        }
+      }
     }
   },
   "config": {
     "contentSource": "bundled",
-    "refreshIntervalMinutes": 0
+    "quotes": [
+      {
+        "id": "small_steps",
+        "translationKey": "daily_quote_offline.quotes.small_steps"
+      },
+      {
+        "id": "make_room",
+        "translationKey": "daily_quote_offline.quotes.make_room"
+      },
+      {
+        "id": "begin_again",
+        "translationKey": "daily_quote_offline.quotes.begin_again"
+      },
+      {
+        "id": "steady_care",
+        "translationKey": "daily_quote_offline.quotes.steady_care"
+      },
+      {
+        "id": "listen_first",
+        "translationKey": "daily_quote_offline.quotes.listen_first"
+      },
+      {
+        "id": "patience_progress",
+        "translationKey": "daily_quote_offline.quotes.patience_progress"
+      },
+      {
+        "id": "share_light",
+        "translationKey": "daily_quote_offline.quotes.share_light"
+      },
+      {
+        "id": "choose_presence",
+        "translationKey": "daily_quote_offline.quotes.choose_presence"
+      },
+      {
+        "id": "learn_gently",
+        "translationKey": "daily_quote_offline.quotes.learn_gently"
+      },
+      {
+        "id": "rest_matters",
+        "translationKey": "daily_quote_offline.quotes.rest_matters"
+      }
+    ]
   }
 }
