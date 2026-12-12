@@ -8,7 +8,25 @@
       "deliveryTarget": "embedded_data",
       "category": "nutrition",
       "icon": "restaurant-outline",
-      "requiresNetwork": false
+      "requiresNetwork": false,
+      "minAppVersion": "1.0.0",
+      "allowMultipleInstances": false,
+      "integration": {
+        "domain": "nutrition",
+        "targetFeature": "meal_ideas_list",
+        "mergeMode": "append",
+        "itemSchema": "meal_item"
+      },
+      "preview": {
+        "sampleData": {
+          "id": "avocado_egg_bowl",
+          "name": "Avocado and egg bowl",
+          "calories": 420,
+          "protein": 19,
+          "carbs": 9,
+          "fat": 35
+        }
+      }
     },
     {
       "id": "daily_quote.offline",
@@ -17,7 +35,31 @@
       "deliveryTarget": "standalone_widget",
       "category": "wellness",
       "icon": "chatbox-ellipses-outline",
-      "requiresNetwork": false
+      "requiresNetwork": false,
+      "renderKind": "static_widget",
+      "minAppVersion": "1.0.0",
+      "allowMultipleInstances": false,
+      "sizing": {
+        "defaultSize": "compact",
+        "supportedSizes": [
+          "compact",
+          "half"
+        ],
+        "resizable": true,
+        "preferredAspect": "card",
+        "columns": 1,
+        "minHeight": 120
+      },
+      "capabilities": [
+        "offline_content"
+      ],
+      "actions": [],
+      "preview": {
+        "sampleData": {
+          "text": "Small steps still move you forward.",
+          "author": "NuFi"
+        }
+      }
     },
     {
       "id": "weather.current",
@@ -26,7 +68,39 @@
       "deliveryTarget": "standalone_widget",
       "category": "utilities",
       "icon": "partly-sunny-outline",
-      "requiresNetwork": true
+      "requiresNetwork": true,
+      "renderKind": "dynamic_widget",
+      "minAppVersion": "1.0.0",
+      "allowMultipleInstances": false,
+      "sizing": {
+        "defaultSize": "half",
+        "supportedSizes": [
+          "compact",
+          "half",
+          "full"
+        ],
+        "resizable": true,
+        "preferredAspect": "card",
+        "columns": 2,
+        "minHeight": 160
+      },
+      "capabilities": [
+        "network_fetch"
+      ],
+      "dataSources": {
+        "endpoint": "https://api.open-meteo.com/v1/forecast",
+        "refreshIntervalMinutes": 30
+      },
+      "actions": [],
+      "preview": {
+        "sampleData": {
+          "city": "Cairo",
+          "temperature": 24,
+          "humidity": 45,
+          "windSpeed": 12,
+          "condition": "Partly cloudy"
+        }
+      }
     }
   ]
 }

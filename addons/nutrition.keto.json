@@ -8,6 +8,24 @@
   "type": "data_pack",
   "deliveryTarget": "embedded_data",
   "requiresNetwork": false,
+  "minAppVersion": "1.0.0",
+  "allowMultipleInstances": false,
+  "integration": {
+    "domain": "nutrition",
+    "targetFeature": "meal_ideas_list",
+    "mergeMode": "append",
+    "itemSchema": "meal_item"
+  },
+  "preview": {
+    "sampleData": {
+      "id": "avocado_egg_bowl",
+      "name": "Avocado and egg bowl",
+      "calories": 420,
+      "protein": 19,
+      "carbs": 9,
+      "fat": 35
+    }
+  },
   "targetScreens": [
     "nutrition"
   ],
