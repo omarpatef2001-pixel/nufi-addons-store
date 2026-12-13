@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "hydration.tips",
+  "version": "1.0.0",
+  "category": "wellness",
+  "domain": "wellness",
+  "icon": "water-outline",
+  "type": "data_pack",
+  "deliveryTarget": "embedded_data",
+  "requiresNetwork": false,
+  "minAppVersion": "1.0.0",
+  "allowMultipleInstances": false,
+  "integration": {
+    "domain": "wellness",
+    "targetFeature": "daily_tips_list",
+    "mergeMode": "append",
+    "itemSchema": "tip_item"
+  },
+  "preview": {
+    "sampleData": {
+      "id": "morning_glass",
+      "title": "Start with a glass of water",
+      "timing": "Morning"
+    }
+  },
+  "targetScreens": [
+    "home",
+    "nutrition"
+  ],
+  "translations": {
+    "en": {
+      "hydration_tips": {
+        "title": "Smart Hydration Pack",
+        "description": "A collection of {{count}} practical daily hydration habits available offline.",
+        "tipCount": "{{count}} hydration tips",
+        "tips": {
+          "morning_glass": {
+            "name": "Start with a glass of water",
+            "detail": "Drink 250 ml of water shortly after waking up."
+          },
+          "before_meals": {
+            "name": "Water before main meals",
+            "detail": "Have one glass 15 to 20 minutes before lunch and dinner."
+          },
+          "infuse_naturally": {
+            "name": "Natural flavor boost",
+            "detail": "Add lemon slices, mint leaves, or cucumber without added sugar."
+          },
+          "steady_sips": {
+            "name": "Steady sips during work",
+            "detail": "Keep a refillable bottle nearby and sip consistently every hour."
+          },
+          "evening_balance": {
+            "name": "Taper intake late at night",
+            "detail": "Meet most of your hydration goal earlier to protect sleep quality."
+          }
+        }
+      }
+    },
+    "ar": {
+      "hydration_tips": {
+        "title": "حزمة الترطيب الذكي",
+        "description": "مجموعة تضم {{count}} عادات يومية عملية لشرب الماء متاحة دون اتصال.",
+        "tipCount": "{{count}} نصائح للترطيب",
+        "tips": {
+          "morning_glass": {
+            "name": "ابدأ يومك بكوب ماء",
+            "detail": "اشرب ٢٥٠ مل من الماء بعد الاستيقاظ بفترة قصيرة."
+          },
+          "before_meals": {
+            "name": "كوب ماء قبل الوجبات الرئيسية",
+            "detail": "تناول كوباً من الماء قبل الغداء والعشاء بـ ١٥ إلى ٢٠ دقيقة."
+          },
+          "infuse_naturally": {
+            "name": "نكهة طبيعية منعشة",
+            "detail": "أضف شرائح الليمون أو أوراق النعناع أو الخيار دون سكر مضاف."
+          },
+          "steady_sips": {
+            "name": "رشفات منتظمة أثناء العمل",
+            "detail": "أبقِ زجاجة ماء قابلة لإعادة التعبئة بجانبك واشرب منها بانتظام كل ساعة."
+          },
+          "evening_balance": {
+            "name": "توازن الشرب في المساء",
+            "detail": "أكمل معظم احتياجك اليومي مبكراً للحفاظ على نوم هادئ."
+          }
+        }
+      }
+    }
+  },
+  "config": {
+    "items": [
+      {
+        "id": "morning_glass",
+        "translationKey": "hydration_tips.tips.morning_glass",
+        "amountMl": 250
+      },
+      {
+        "id": "before_meals",
+        "translationKey": "hydration_tips.tips.before_meals",
+        "amountMl": 250
+      },
+      {
+        "id": "infuse_naturally",
+        "translationKey": "hydration_tips.tips.infuse_naturally",
+        "amountMl": 300
+      },
+      {
+        "id": "steady_sips",
+        "translationKey": "hydration_tips.tips.steady_sips",
+        "amountMl": 200
+      },
+      {
+        "id": "evening_balance",
+        "translationKey": "hydration_tips.tips.evening_balance",
+        "amountMl": 150
+      }
+    ]
+  }
+}
