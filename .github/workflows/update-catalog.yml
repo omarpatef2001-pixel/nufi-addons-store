@@ -1,0 +1,56 @@
+name: Update add-on catalog
+
+on:
+  push:
+    paths:
+      - "addons/*.json"
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate add-ons and regenerate catalog
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          addons = []
+          seen_ids = set()
+          for path in sorted(Path("addons").glob("*.json")):
+              try:
+                  manifest = json.loads(path.read_text(encoding="utf-8"))
+              except (OSError, json.JSONDecodeError) as error:
+                  raise SystemExit(f"Invalid JSON in {path}: {error}")
+
+              addon_id = manifest.get("id") if isinstance(manifest, dict) else None
+              if not isinstance(addon_id, str) or not addon_id.strip():
+                  raise SystemExit(f"{path} must contain a non-empty string id")
+              if addon_id in seen_ids:
+                  raise SystemExit(f"Duplicate add-on id: {addon_id}")
+
+              seen_ids.add(addon_id)
+              addons.append({"id": addon_id, "file": path.as_posix()})
+
+          catalog = {"schemaVersion": 1, "addons": addons}
+          Path("catalog.json").write_text(
+              json.dumps(catalog, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Commit catalog changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- catalog.json; then
+            git add catalog.json
+            git commit -m "Update add-on catalog"
+            git push
+          fi

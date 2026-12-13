@@ -118,23 +118,26 @@
 
     function extractLocaleBlock(translations, lang, manifestId) {
       const langBlock = translations?.[lang];
-      if (!langBlock || typeof langBlock !== "object") return {};
+      if (!langBlock || typeof langBlock !== "object" || Array.isArray(langBlock)) return {};
 
-      const normalizedKey = String(manifestId || "").replace(/[.-]/g, "_");
-      if (langBlock[normalizedKey] && typeof langBlock[normalizedKey] === "object") {
-        return langBlock[normalizedKey];
-      }
-      if (langBlock[manifestId] && typeof langBlock[manifestId] === "object") {
-        return langBlock[manifestId];
-      }
-      if (typeof langBlock.title === "string" || typeof langBlock.description === "string") {
-        return langBlock;
-      }
+      const normalizedKey = String(manifestId || "").replace(/[^a-zA-Z0-9]/g, "_");
+      const findTextBlock = (value) => {
+        if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+        if (typeof value.title === "string" || typeof value.description === "string") return value;
 
-      const firstNested = Object.values(langBlock).find(
-        (val) => val && typeof val === "object" && ("title" in val || "description" in val)
+        for (const nested of Object.values(value)) {
+          const found = findTextBlock(nested);
+          if (found) return found;
+        }
+        return null;
+      };
+
+      return (
+        findTextBlock(langBlock[manifestId]) ||
+        findTextBlock(langBlock[normalizedKey]) ||
+        findTextBlock(langBlock) ||
+        {}
       );
-      return firstNested || {};
     }
 
     function createAddonCard(addon, manifest) {
@@ -163,27 +166,25 @@
       const requiresNet =
         typeof manifest.requiresNetwork === "boolean"
           ? manifest.requiresNetwork
-          : Boolean(addon.requiresNetwork);
+          : false;
 
       const badges = document.createElement("ul");
       badges.className = "badges";
       [
-        `النوع: ${manifest.type || addon.deliveryTarget || "—"}`,
+        `النوع: ${manifest.type || "—"}`,
         requiresNet ? "يتطلب شبكة" : "يعمل دون اتصال",
-        `الإصدار: ${manifest.version || addon.version || "—"}`
+        `الإصدار: ${manifest.version || "—"}`
       ].forEach((label) => addText(badges, "li", label));
       card.append(badges);
 
       const defaultSize =
         manifest.defaultSize ??
         manifest.sizing?.defaultSize ??
-        addon.sizing?.defaultSize ??
         "—";
 
       const supportedSizes =
         manifest.supportedSizes ??
         manifest.sizing?.supportedSizes ??
-        addon.sizing?.supportedSizes ??
         [];
 
       const details = document.createElement("dl");
@@ -213,7 +214,7 @@
     }
 
     async function loadCatalog() {
-      const response = await fetch("./catalog.json");
+      const response = await fetch("./catalog.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`تعذّر تحميل catalog.json (${response.status}).`);
       const catalog = await response.json();
       if (!Array.isArray(catalog.addons)) {
@@ -222,7 +223,7 @@
 
       const settled = await Promise.allSettled(
         catalog.addons.map(async (addon) => {
-          const res = await fetch(`./${addon.file}`);
+          const res = await fetch(`./${addon.file}`, { cache: "no-store" });
           if (!res.ok) throw new Error(`تعذّر تحميل ${addon.file} (${res.status}).`);
           const manifest = await res.json();
           if (manifest.id !== addon.id) {
@@ -246,7 +247,7 @@
       container.replaceChildren(...cards);
       status.textContent =
         errors.length > 0
-          ? `تم تحميل ${cards.length} إضافات مع وجود ${errors.length} تنبيه: ${errors.join(" | ")}`
+          ? `تحذير: تم تحميل ${cards.length} إضافات، وتعذّر تحميل ${errors.length}: ${errors.join(" | ")}`
           : `تم تحميل ${cards.length} إضافات.`;
       status.classList.toggle("warn", errors.length > 0);
     }
