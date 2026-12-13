@@ -79,7 +79,7 @@
     dd { margin: 0; overflow-wrap: anywhere; }
     pre { overflow: auto; padding: 0.75rem; background: #f1f5f9; direction: ltr; text-align: left; }
     a { color: #1d4ed8; }
-    .error { color: #b91c1c; }
+    .error, .warn { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -103,33 +103,94 @@
       return element;
     }
 
+    function getCount(manifest) {
+      const cfg = manifest.config || {};
+      if (Array.isArray(cfg.meals)) return cfg.meals.length;
+      if (Array.isArray(cfg.quotes)) return cfg.quotes.length;
+      if (Array.isArray(cfg.items)) return cfg.items.length;
+      return "";
+    }
+
+    function interpolate(str, count) {
+      if (typeof str !== "string") return "";
+      return count !== "" ? str.replace(/\{\{count\}\}/g, String(count)) : str;
+    }
+
+    function extractLocaleBlock(translations, lang, manifestId) {
+      const langBlock = translations?.[lang];
+      if (!langBlock || typeof langBlock !== "object") return {};
+
+      const normalizedKey = String(manifestId || "").replace(/[.-]/g, "_");
+      if (langBlock[normalizedKey] && typeof langBlock[normalizedKey] === "object") {
+        return langBlock[normalizedKey];
+      }
+      if (langBlock[manifestId] && typeof langBlock[manifestId] === "object") {
+        return langBlock[manifestId];
+      }
+      if (typeof langBlock.title === "string" || typeof langBlock.description === "string") {
+        return langBlock;
+      }
+
+      const firstNested = Object.values(langBlock).find(
+        (val) => val && typeof val === "object" && ("title" in val || "description" in val)
+      );
+      return firstNested || {};
+    }
+
     function createAddonCard(addon, manifest) {
       const card = document.createElement("article");
-      const translations = manifest.translations || {};
-      const arabic = translations.ar || {};
-      const english = translations.en || {};
+      const count = getCount(manifest);
+      const ar = extractLocaleBlock(manifest.translations, "ar", manifest.id);
+      const en = extractLocaleBlock(manifest.translations, "en", manifest.id);
 
-      addText(card, "h2", arabic.title || english.title || manifest.id);
+      const arTitle = interpolate(ar.title, count);
+      const arDesc = interpolate(ar.description, count);
+      const enTitle = interpolate(en.title, count);
+      const enDesc = interpolate(en.description, count);
+
+      addText(card, "h2", arTitle || enTitle || manifest.id);
       addText(card, "p", manifest.id, "id");
-      addText(card, "p", arabic.description || english.description || "لا يوجد وصف.");
-      if (english.title || english.description) {
-        addText(card, "p", `${english.title || ""}${english.title && english.description ? " — " : ""}${english.description || ""}`);
+      addText(card, "p", arDesc || enDesc || "لا يوجد وصف.");
+
+      if (enTitle || enDesc) {
+        addText(
+          card,
+          "p",
+          `${enTitle}${enTitle && enDesc ? " — " : ""}${enDesc}`
+        );
       }
+
+      const requiresNet =
+        typeof manifest.requiresNetwork === "boolean"
+          ? manifest.requiresNetwork
+          : Boolean(addon.requiresNetwork);
 
       const badges = document.createElement("ul");
       badges.className = "badges";
       [
-        `النوع: ${manifest.type}`,
-        manifest.requiresNetwork ? "يتطلب شبكة" : "يعمل دون اتصال",
-        `الإصدار: ${manifest.version}`
+        `النوع: ${manifest.type || addon.deliveryTarget || "—"}`,
+        requiresNet ? "يتطلب شبكة" : "يعمل دون اتصال",
+        `الإصدار: ${manifest.version || addon.version || "—"}`
       ].forEach((label) => addText(badges, "li", label));
       card.append(badges);
+
+      const defaultSize =
+        manifest.defaultSize ??
+        manifest.sizing?.defaultSize ??
+        addon.sizing?.defaultSize ??
+        "—";
+
+      const supportedSizes =
+        manifest.supportedSizes ??
+        manifest.sizing?.supportedSizes ??
+        addon.sizing?.supportedSizes ??
+        [];
 
       const details = document.createElement("dl");
       [
         ["الشاشات", (manifest.targetScreens || []).join(", ")],
-        ["الحجم الافتراضي", manifest.defaultSize],
-        ["الأحجام المدعومة", (manifest.supportedSizes || []).join(", ")]
+        ["الحجم الافتراضي", defaultSize],
+        ["الأحجام المدعومة", Array.isArray(supportedSizes) ? supportedSizes.join(", ") : String(supportedSizes)]
       ].forEach(([label, value]) => {
         addText(details, "dt", label);
         addText(details, "dd", value || "—");
@@ -155,18 +216,39 @@
       const response = await fetch("./catalog.json");
       if (!response.ok) throw new Error(`تعذّر تحميل catalog.json (${response.status}).`);
       const catalog = await response.json();
-      if (!Array.isArray(catalog.addons)) throw new Error("صيغة catalog.json غير صالحة: addons يجب أن تكون قائمة.");
+      if (!Array.isArray(catalog.addons)) {
+        throw new Error("صيغة catalog.json غير صالحة: addons يجب أن تكون قائمة.");
+      }
 
-      const results = await Promise.all(catalog.addons.map(async (addon) => {
-        const response = await fetch(`./${addon.file}`);
-        if (!response.ok) throw new Error(`تعذّر تحميل ${addon.file} (${response.status}).`);
-        const manifest = await response.json();
-        if (manifest.id !== addon.id) throw new Error(`معرّف الإضافة لا يطابق catalog.json: ${addon.file}.`);
-        return createAddonCard(addon, manifest);
-      }));
+      const settled = await Promise.allSettled(
+        catalog.addons.map(async (addon) => {
+          const res = await fetch(`./${addon.file}`);
+          if (!res.ok) throw new Error(`تعذّر تحميل ${addon.file} (${res.status}).`);
+          const manifest = await res.json();
+          if (manifest.id !== addon.id) {
+            throw new Error(`معرّف الإضافة لا يطابق catalog.json: ${addon.file}.`);
+          }
+          return createAddonCard(addon, manifest);
+        })
+      );
 
-      container.replaceChildren(...results);
-      status.textContent = `تم تحميل ${results.length} إضافات.`;
+      const cards = [];
+      const errors = [];
+
+      settled.forEach((item) => {
+        if (item.status === "fulfilled") {
+          cards.push(item.value);
+        } else {
+          errors.push(item.reason?.message || "خطأ غير معروف في إحدى الإضافات.");
+        }
+      });
+
+      container.replaceChildren(...cards);
+      status.textContent =
+        errors.length > 0
+          ? `تم تحميل ${cards.length} إضافات مع وجود ${errors.length} تنبيه: ${errors.join(" | ")}`
+          : `تم تحميل ${cards.length} إضافات.`;
+      status.classList.toggle("warn", errors.length > 0);
     }
 
     loadCatalog().catch((error) => {
