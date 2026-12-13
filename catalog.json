@@ -6,12 +6,12 @@
       "file": "addons/daily_quote.offline.json"
     },
     {
-      "id": "nutrition.keto",
-      "file": "addons/nutrition.keto.json"
+      "id": "hydration.tips",
+      "file": "addons/hydration.tips.json"
     },
     {
-      "id": "nutrition.mediterranean",
-      "file": "addons/nutrition.mediterranean.json"
+      "id": "nutrition.keto",
+      "file": "addons/nutrition.keto.json"
     },
     {
       "id": "weather.current",
